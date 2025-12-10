@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tournament Ops | Gaming Dashboard</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Link for css -->
+    <link rel="stylesheet" href="./css/filter_page.css" />
+    <link rel="stylesheet" href="./css/host_form.css">
+  </head>
+  <body>
+    <div id="editModal"style="display:none;"><div id="editModalContent"></div></div>
+    <div class="container main-container">
+      <!-- Header -->
+      <div
+        class="dashboard-header d-flex justify-content-between align-items-center"
+      >
+        <div>
+          <h1 class="page-title">
+            <i class="fas fa-gamepad text-primary"></i> Match Command
+          </h1>
+          <p class="text-muted m-0">Real-time Tournament Operations</p>
+        </div>
+        <div>
+          <button class="btn btn-outline-light btn-sm">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All Ops</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="accepted">Live/Accepted</button>
+        <button class="filter-btn" data-filter="rejected">Rejected</button>
+      </div>
+
+      <!-- Match List Container -->
+      <div id="list-container" class="row">
+        <div class="col-12 text-center text-muted py-5">
+          <i class="fas fa-circle-notch fa-spin fa-2x mb-3"></i>
+          <p>Establishing secure connection to database...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals or Hidden Elements can go here -->
+    <div
+      id="roomModal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <div
+        style="
+          background: white;
+          padding: 25px;
+          border-radius: 12px;
+          width: 90%;
+          max-width: 400px;
+          text-align: center;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        "
+      >
+        <h3 style="margin-bottom: 20px; color: #333">Add Room Details</h3>
+        <form>
+          <div style="text-align: left; margin-bottom: 15px">
+            <label>Room ID</label>
+            <input
+              type="text"
+              id="input-room-id"
+              class="form-control"
+              placeholder="Enter ID"
+            />
+          </div>
+
+          <div style="text-align: left; margin-bottom: 20px">
+            <label>Password</label>
+            <input
+              type="text"
+              id="input-room-pass"
+              class="form-control"
+              placeholder="Enter Password"
+            />
+          </div>
+
+          <div class="d-flex gap-2 justify-content-center">
+            <button onclick="submitRoomDetails()" class="btn btn-success">
+              Save
+            </button>
+            <button onclick="closeRoomModal()" class="btn btn-secondary">
+              Cancel
+            </button>
+          </div>
+          <input type="hidden" name="purpose" value="set_roomId" ; />
+        </form>
+      </div>
+    </div>
+    <script src="./script/filter_page.js"></script>
+  </body>
+</html>

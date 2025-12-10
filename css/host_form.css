@@ -1,0 +1,255 @@
+:root {
+    --bg-dark: #0b0c15;
+    --card-dark: #151922;
+    --input-bg: #1e2330;
+    --neon-purple: #b026ff;
+    --neon-cyan: #00f3ff;
+    --text-main: #e0e0e0;
+    --text-muted: #8b9bb4;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(176, 38, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 20%);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+/* Gaming Card Container */
+.gaming-card {
+    background: rgba(21, 25, 34, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 3rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(176, 38, 255, 0.2);
+    /* Subtle purple border */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Top glowing line */
+.gaming-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+    box-shadow: 0 0 10px var(--neon-purple);
+}
+
+h2.form-header {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+    color: white;
+}
+
+.section-title {
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    padding-bottom: 10px;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Form Controls */
+.form-label {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    border: 1px solid #2a3245;
+    color: white;
+    border-radius: 6px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #252b3b;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    color: white;
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #4a5568;
+}
+
+/* Custom Radio Buttons as Chips */
+.btn-check:checked+.btn-gaming-radio {
+    background: rgba(176, 38, 255, 0.2);
+    border-color: var(--neon-purple);
+    color: white;
+    box-shadow: 0 0 10px rgba(176, 38, 255, 0.3);
+}
+
+.btn-gaming-radio {
+    background-color: var(--input-bg);
+    border: 1px solid #2a3245;
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-gaming-radio:hover {
+    border-color: var(--text-muted);
+    color: white;
+}
+
+/* Rank Items */
+.rank-item {
+    background: linear-gradient(90deg, rgba(176, 38, 255, 0.05) 0%, transparent 100%);
+    border-left: 3px solid var(--neon-purple);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 0 6px 6px 0;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.btn-add-rank {
+    background: transparent;
+    border: 1px dashed var(--text-muted);
+    color: var(--text-muted);
+    width: 100%;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.btn-add-rank:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+/* Main Action Button */
+.btn-create {
+    background: linear-gradient(45deg, #6200ea, #b026ff);
+    border: none;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 15px;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.btn-create:hover {
+    box-shadow: 0 0 20px rgba(176, 38, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.input-group-text {
+    background-color: #2a3245;
+    border-color: #2a3245;
+    color: var(--neon-cyan);
+}
+
+/* AI Buttons */
+.btn-ai-gen {
+    border: none;
+    background: transparent;
+    color: var(--neon-cyan);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-ai-gen:hover {
+    color: white;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.btn-ai-gen:disabled {
+    color: #4a5568;
+    cursor: not-allowed;
+}
+
+/* The Overlay (Background) */
+#editModal {
+    position: fixed;
+    z-index: 10000; /* Ensures it is above everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Blurring and Darkening */
+    background-color: rgba(11, 12, 21, 0.85); /* Darker opacity for focus */
+    backdrop-filter: blur(10px); /* Stronger blur */
+    -webkit-backdrop-filter: blur(10px);
+
+    /* The Centering Magic */
+    /* We set display: flex in JS, but we define the alignment behavior here */
+    overflow-y: auto; /* Allows scrolling if form is too tall */
+    padding: 20px; /* Prevents card from touching edges on small screens */
+}
+
+/* The Content Box */
+#editModalContent {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    /* 'margin: auto' works with flex parent to center H & V, 
+       and handles scrolling automatically if height > viewport */
+    margin: auto; 
+    animation: modalFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Override the default margin-top from your main CSS for the modal specifically */
+#editModalContent .gaming-card {
+    margin-top: 0 !important;
+}

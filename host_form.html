@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Match - Gaming Mode</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Font: Orbitron (Gaming Font) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- link for css -->
+    <link rel="stylesheet" href="./css/host_form.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="gaming-card">
+            <h2 class="form-header">Initialize Match</h2>
+
+            <form id="createMatchForm">
+              <!-- SECTION 1: Game Details -->
+
+              <div class="section-title">
+                <i class="fas fa-gamepad"></i> 01 // Game Config
+              </div>
+
+              <div class="mb-4">
+                <label for="gameSelect" class="form-label">Select Title</label>
+                <select
+                  class="form-select form-select-lg"
+                  id="gameSelect"
+                  name="game_name"
+                  required
+                >
+                  <option value="" selected disabled>Select Game...</option>
+                  <option value="Free Fire">Free Fire</option>
+                  <option value="BGMI">BGMI</option>
+                  <option value="Valorant">Valorant</option>
+                  <option value="Fortnite">Fortnite</option>
+                  <option value="COD Mobile">Call of Duty: Mobile</option>
+                </select>
+              </div>
+              <div class="mt-3 mb-4">
+                <label for="username" class="form-label">give valid mail</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="username"
+                  name="username"
+                  required
+                  style="color-scheme: dark"
+                />
+              </div>
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-1"
+                  >
+                    <label for="matchTitle" class="form-label mb-0"
+                      >Match Identifier</label
+                    >
+                    <button
+                      type="button"
+                      id="btn-generate-title"
+                      class="btn-ai-gen"
+                    >
+                      <i class="fas fa-bolt"></i> Generate Title ✨
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="matchTitle"
+                    name="match_title"
+                    placeholder="Ex: SUNDAY_SKIRMISH_ALPHA"
+                    required
+                  />
+                </div>
+                <div class="col-md-12">
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-1"
+                  >
+                    <label for="matchDesc" class="form-label mb-0"
+                      >Directives / Rules</label
+                    >
+                    <button
+                      type="button"
+                      id="btn-generate-desc"
+                      class="btn-ai-gen"
+                    >
+                      <i class="fas fa-magic"></i> AI Briefing ✨
+                    </button>
+                  </div>
+                  <textarea
+                    class="form-control"
+                    id="matchDesc"
+                    name="match_description"
+                    rows="4"
+                    placeholder="Enter lobby restrictions..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <label for="matchDate" class="form-label"
+                  >T-Minus (Date & Time)</label
+                >
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  id="matchDate"
+                  name="match_date"
+                  required
+                  style="color-scheme: dark"
+                />
+              </div>
+
+              <!-- SECTION 2: Format & Settings -->
+              <div class="section-title">
+                <i class="fas fa-cogs"></i> 02 // Parameters
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label d-block">Squad Composition</label>
+                <div class="row g-2">
+                  <div class="col-3">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="teamFormat"
+                      id="formatSolo"
+                      value="Solo"
+                      checked
+                    />
+                    <label class="btn-gaming-radio" for="formatSolo"
+                      >SOLO</label
+                    >
+                  </div>
+                  <div class="col-3">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="teamFormat"
+                      id="formatDuo"
+                      value="Duo"
+                    />
+                    <label class="btn-gaming-radio" for="formatDuo">DUO</label>
+                  </div>
+                  <div class="col-3">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="teamFormat"
+                      id="formatSquad"
+                      value="Squad"
+                    />
+                    <label class="btn-gaming-radio" for="formatSquad"
+                      >SQUAD</label
+                    >
+                  </div>
+                  <div class="col-3">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="teamFormat"
+                      id="formatPenta"
+                      value="Penta"
+                    />
+                    <label class="btn-gaming-radio" for="formatPenta"
+                      >PENTA</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label d-block">View Perspective</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="perspective"
+                      id="perspTPP"
+                      value="TPP"
+                      checked
+                    />
+                    <label class="btn-gaming-radio" for="perspTPP"
+                      ><i class="fas fa-eye"></i> TPP</label
+                    >
+                  </div>
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="perspective"
+                      id="perspFPP"
+                      value="FPP"
+                    />
+                    <label class="btn-gaming-radio" for="perspFPP"
+                      ><i class="fas fa-crosshairs"></i> FPP</label
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="mapName" class="form-label">Map Sector</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="mapName"
+                    name="map_name"
+                    placeholder="Ex: BERMUDA"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="totalSpots" class="form-label"
+                    >Slot Capacity</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="totalSpots"
+                    name="total_spots"
+                    placeholder="48"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- SECTION 3: Visibility & Access (NEW) -->
+              <div class="section-title">
+                <i class="fas fa-globe"></i> 03 // Visibility & Access
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label d-block">Display Location</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="display_location"
+                      id="displayApp"
+                      value="in_app"
+                      checked
+                    />
+                    <label class="btn-gaming-radio" for="displayApp">
+                      <i class="fas fa-mobile-alt"></i> IN APP
+                    </label>
+                  </div>
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="display_location"
+                      id="displayCommunity"
+                      value="community_only"
+                    />
+                    <label class="btn-gaming-radio" for="displayCommunity">
+                      <i class="fas fa-users"></i> COMMUNITY ONLY
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label d-block">Access Level</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="access_level"
+                      id="accessAll"
+                      value="all_users"
+                      checked
+                    />
+                    <label class="btn-gaming-radio" for="accessAll">
+                      <i class="fas fa-unlock"></i> ALL USERS
+                    </label>
+                  </div>
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="access_level"
+                      id="accessPremium"
+                      value="premium_only"
+                    />
+                    <label
+                      class="btn-gaming-radio"
+                      for="accessPremium"
+                      style="border-color: #ffd700; color: #ffd700"
+                    >
+                      <i class="fas fa-star"></i> PREMIUM ONLY
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 4: Prize Distribution -->
+              <div class="section-title">
+                <i class="fas fa-trophy"></i> 04 // Loot Distribution
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Select Protocol</label>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="prizeType"
+                      id="typePerKill"
+                      value="per_kill"
+                    />
+                    <label class="btn-gaming-radio" for="typePerKill">
+                      <i class="fas fa-skull"></i> PER KILL
+                    </label>
+                  </div>
+                  <div class="col-6">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="prizeType"
+                      id="typeByRank"
+                      value="by_rank"
+                      checked
+                    />
+                    <label class="btn-gaming-radio" for="typeByRank">
+                      <i class="fas fa-crown"></i> BY RANK
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Option A: Per Kill Section -->
+              <div
+                id="perKillSection"
+                class="p-3 rounded mb-3 d-none"
+                style="
+                  background: rgba(255, 255, 255, 0.05);
+                  border: 1px dashed var(--text-muted);
+                "
+              >
+                <label for="killPrize" class="form-label"
+                  >Bounty Per Kill</label
+                >
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="killPrize"
+                    name="kill_prize"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="form-text text-light mt-2">
+                  <i class="fas fa-info-circle"></i> Payout calculated by
+                  confirmed eliminations.
+                </div>
+              </div>
+
+              <!-- Option B: By Rank Section -->
+              <div id="byRankSection" class="mb-3">
+                <div id="rankInputsContainer">
+                  <!-- Rank 1 is always visible initially -->
+                  <div class="rank-item">
+                    <label class="form-label" style="color: #ffd700"
+                      >Rank #1 Loot</label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text"
+                        ><i class="fas fa-trophy text-warning"></i
+                      ></span>
+                      <input
+                        type="number"
+                        class="form-control rank-input"
+                        placeholder="Enter Amount"
+                        name="rank_prize[]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-add-rank mt-2"
+                  id="addRankBtn"
+                >
+                  <i class="fas fa-plus"></i> ADD NEXT RANK
+                </button>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid gap-2 mt-5">
+                <button type="submit" class="btn btn-create btn-lg">
+                  <i class="fas fa-rocket me-2"></i> LAUNCH MATCH
+                </button>
+              </div>
+              <input type="hidden" name="status" value="pending" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Logic (Same functional logic, kept separate from styles) -->
+    <script src="./script/host_form.js"></script>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
